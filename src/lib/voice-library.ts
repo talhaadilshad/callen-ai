@@ -1,8 +1,9 @@
 // Voice library — curated catalog for /voices, the create-agent wizard and
 // the Agent editor.
 //
-// Every voice is one of Uplift AI's native Pakistani Urdu voices, shown with
-// Uplift's own name and description. Uplift runs the call and speaks with
+// Every voice is one of Uplift AI's native Pakistani Urdu voices, shown under
+// a Pakistani first name (women's names for female voices, men's for male)
+// with Uplift's own description. Uplift runs the call and speaks with
 // the same voice, so what you preview is exactly what callers hear, and it
 // all bills to the one Uplift account.
 // Two previews per voice, synthesised by Uplift on first request and cached
@@ -29,7 +30,7 @@ export type VoiceCategory =
 export type Voice = {
   id: string;             // agents.voice_id, e.g. "uplift:helpdesk-agent"
   upliftId: string;       // Uplift voice id, e.g. "helpdesk-agent"
-  name: string;           // Uplift's own name, shown as is
+  name: string;           // Pakistani first name, matching the voice's gender
   tagline: string;        // Uplift's own description
   edgeVoice: string;      // source provider label (informational only)
   rate?: string;
@@ -69,12 +70,13 @@ type Entry = {
   trending?: boolean;
 };
 
-// Exactly the voices picked from Uplift's library, with Uplift's own names,
-// descriptions and sample lines (https://docs.upliftai.org/voices.json).
+// Exactly the voices picked from Uplift's library, with Uplift's own
+// descriptions and sample lines. Names match src/lib/callen-voices.ts, so a
+// voice is called the same on the landing page and in the dashboard (https://docs.upliftai.org/voices.json).
 const CATALOG: Entry[] = [
   {
     upliftId: "senior-anchor",
-    name: "Senior Anchor",
+    name: "Faisal",
     tagline: "Senior veteran anchor with gravitas-heavy voice on national crisis.",
     gender: "Male", age: "Senior",
     useCases: ["Receptionist", "Customer Service"],
@@ -83,7 +85,7 @@ const CATALOG: Entry[] = [
   },
   {
     upliftId: "helpdesk-agent",
-    name: "Helpdesk Agent",
+    name: "Ayesha",
     tagline: "Warm school helpdesk patiently resolving a parent's fee query.",
     gender: "Female", age: "Young",
     useCases: ["Customer Service", "Receptionist", "Order Taking"],
@@ -93,7 +95,7 @@ const CATALOG: Entry[] = [
   },
   {
     upliftId: "broadband-support",
-    name: "Broadband Support",
+    name: "Ahmed",
     tagline: "Polished telecom support: empathetic, methodical, formal Urdu register.",
     gender: "Male", age: "Adult",
     useCases: ["Customer Service", "Receptionist"],
@@ -103,7 +105,7 @@ const CATALOG: Entry[] = [
   },
   {
     upliftId: "paediatrician",
-    name: "Paediatrician",
+    name: "Sana",
     tagline: "Warm paediatrician educating anxious mothers with calm authority.",
     gender: "Female", age: "Adult",
     useCases: ["Customer Service", "Receptionist"],
@@ -113,7 +115,7 @@ const CATALOG: Entry[] = [
   },
   {
     upliftId: "diabetologist",
-    name: "Diabetologist",
+    name: "Asad",
     tagline: "Plain-speaking diabetologist: calm authority and a teacher's warmth.",
     gender: "Male", age: "Adult",
     useCases: ["Customer Service", "Conversational"],
@@ -122,7 +124,7 @@ const CATALOG: Entry[] = [
   },
   {
     upliftId: "shopkeeper",
-    name: "Shopkeeper",
+    name: "Nadeem",
     tagline: "Charming kiryana dukandaar who haggles with warmth and swears by his scales.",
     gender: "Male", age: "Adult",
     useCases: ["Order Taking", "Conversational"],
@@ -132,7 +134,7 @@ const CATALOG: Entry[] = [
   },
   {
     upliftId: "urdu-professor",
-    name: "Urdu Professor",
+    name: "Kamran",
     tagline: "University Urdu literature professor mid-lecture: measured, erudite.",
     gender: "Male", age: "Adult",
     useCases: ["Receptionist", "Customer Service"],
