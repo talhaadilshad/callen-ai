@@ -1,5 +1,5 @@
-// Uplift AI's own Urdu voices. No longer offered in the catalog (Soniox
-// voices replaced them, see src/lib/soniox-voices.ts), but agents created
+// Uplift AI voices from an earlier catalog. The live catalog is
+// src/lib/voice-library.ts; agents created
 // with one keep it: voice-map.ts still recognises these ids.
 // Uplift ships 82 Urdu voices (https://docs.upliftai.org/orator_voices);
 // these were the friendly, clear ones that suit taking orders.

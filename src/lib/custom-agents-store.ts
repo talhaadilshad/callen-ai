@@ -26,7 +26,7 @@ import {
   EMPTY_RESTAURANT,
   type RestaurantProfile,
 } from "./agent-meta";
-import { DEFAULT_VOICE_ID } from "./voice-library";
+import { normalizeVoiceId } from "./voice-library";
 
 export type CustomAgentType = "personal" | "business" | "blank";
 export type CustomAgentStatus = "draft" | "published";
@@ -123,7 +123,7 @@ function rowToAgent(row: AgentRow): CustomAgent {
     type: (s.type as CustomAgentType) ?? null,
     industry: (s.industry as string) ?? null,
     useCase: (s.useCase as string) ?? null,
-    voiceId: row.voice_id ?? DEFAULT_VOICE_ID,
+    voiceId: normalizeVoiceId(row.voice_id),
     website: (s.website as string) ?? "",
     mainGoal: (s.mainGoal as string) ?? "",
     chatOnly: Boolean(s.chatOnly),

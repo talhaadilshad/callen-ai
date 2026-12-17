@@ -2,31 +2,36 @@
 // config blocks. Provider and model strings come from
 // https://docs.upliftai.org/voice-agents/assistants/providers-and-models
 //
-// Voice ids stored on agents:
-//   "soniox:<Voice>"     -> Soniox voice speaking Urdu (the catalog,
-//                           src/lib/soniox-voices.ts; e.g. soniox:Maya)
-//   "<uplift voice id>"  -> Uplift's own voice (early Urdu agents)
-//   "uplift:<voiceId>"   -> same, older form
-// Anything else (an old English catalog slug, null) gets the default
-// Soniox voice.
+// Every agent speaks with one of Uplift's own Urdu voices (the catalog in
+// src/lib/voice-library.ts). Voice ids stored on agents:
+//   "uplift:<voiceId>"   -> that Uplift voice (e.g. uplift:helpdesk-agent)
+//   "<uplift voice id>"  -> same, older bare form
+//   "soniox:<Voice>"     -> agents saved before the switch to Uplift
+//                           voices; mapped to the matching Uplift voice
+// Anything else (null, an old slug) gets the default voice.
 
-import { DEFAULT_SONIOX_VOICE_ID, SONIOX_TTS_MODEL, sonioxVoiceById } from "@/lib/soniox-voices";
-import { normalizeUpliftVoiceId, UPLIFT_VOICES } from "@/lib/uplift/voices";
+import { normalizeVoiceId, getVoice, DEFAULT_VOICE_ID } from "@/lib/voice-library";
+import { UPLIFT_VOICES } from "@/lib/uplift/voices";
 
 export type VoiceGender = "Female" | "Male";
 
-// Gender of the voice an agent will speak with. Urdu verbs agree with the
-// speaker (karti hoon vs karta hoon), so the agent has to be told. Unknown
-// ids speak with the default voice, so they take its gender.
-export function voiceGender(voiceId: string | null | undefined): VoiceGender {
-  const soniox = sonioxVoiceById(voiceId);
-  if (soniox) return soniox.gender;
-  const upliftId = voiceId?.startsWith("uplift:") ? voiceId.slice(7) : normalizeUpliftVoiceId(voiceId);
-  const uplift = UPLIFT_VOICES.find((v) => v.id === upliftId);
-  if (uplift) return uplift.gender;
-  return sonioxVoiceById(DEFAULT_SONIOX_VOICE_ID)?.gender ?? "Female";
+function upliftIdFor(voiceId: string | null | undefined): string {
+  // Early agents may hold an Uplift voice that is no longer in the catalog.
+  const bareLegacy = voiceId?.startsWith("uplift:") ? voiceId.slice(7) : voiceId;
+  if (bareLegacy && UPLIFT_VOICES.some((v) => v.id === bareLegacy)) return bareLegacy;
+  const normalized = normalizeVoiceId(voiceId);
+  const bare = normalized.startsWith("uplift:") ? normalized.slice(7) : normalized;
+  return bare || DEFAULT_VOICE_ID.slice(7);
 }
 
+// Gender of the voice an agent will speak with. Urdu verbs agree with the
+// speaker (karti hoon vs karta hoon), so the agent has to be told.
+export function voiceGender(voiceId: string | null | undefined): VoiceGender {
+  const voice = getVoice(normalizeVoiceId(voiceId));
+  if (voice) return voice.gender;
+  const legacy = UPLIFT_VOICES.find((v) => v.id === upliftIdFor(voiceId));
+  return legacy?.gender ?? "Female";
+}
 // Grammar rule appended to the agent's instructions so first-person Urdu
 // matches the voice callers hear.
 export function speakingAsSection(gender: VoiceGender): string {
@@ -43,22 +48,10 @@ export function speakingAsSection(gender: VoiceGender): string {
       ].join("\n");
 }
 
-export type UpliftTtsConfig =
-  | { provider: "upliftai"; voiceId: string }
-  | { provider: "soniox"; model: string; voiceId: string; language: "ur" };
-
-function soniox(voice: string): UpliftTtsConfig {
-  return { provider: "soniox", model: SONIOX_TTS_MODEL, voiceId: voice, language: "ur" };
-}
+export type UpliftTtsConfig = { provider: "upliftai"; voiceId: string };
 
 export function toUpliftTts(voiceId: string | null | undefined): UpliftTtsConfig {
-  if (voiceId?.startsWith("soniox:")) return soniox(voiceId.slice(7));
-  if (voiceId?.startsWith("uplift:")) {
-    return { provider: "upliftai", voiceId: voiceId.slice(7) };
-  }
-  const uplift = normalizeUpliftVoiceId(voiceId);
-  if (uplift) return { provider: "upliftai", voiceId: uplift };
-  return soniox(DEFAULT_SONIOX_VOICE_ID.slice(7));
+  return { provider: "upliftai", voiceId: upliftIdFor(voiceId) };
 }
 
 export type UpliftLlmConfig =

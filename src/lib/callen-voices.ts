@@ -36,11 +36,15 @@ export const CALLEN_VOICES: CallenVoice[] = [
   { voiceId: "urdu-professor", name: "Kamran", gender: "Male", style: "Measured and well-spoken" },
   { voiceId: "qissa-khawan", name: "Tariq", gender: "Male", style: "Classic storyteller" },
   { voiceId: "diabetologist", name: "Asad", gender: "Male", style: "Plain-speaking and calm" },
+  { voiceId: "shopkeeper", name: "Nadeem", gender: "Male", style: "Friendly, chatty counter voice" },
   { voiceId: "defense-advocate", name: "Shahid", gender: "Male", style: "Precise and methodical" },
   { voiceId: "lahori-barber", name: "Zubair", gender: "Male", style: "Fast-talking, old-city charm" },
   { voiceId: "heartbroken", name: "Omar", gender: "Male", style: "Soft and gentle" },
   { voiceId: "udaas-aashiq", name: "Danish", gender: "Male", style: "Quiet and subdued" },
 ];
+
+export const callenVoiceByUpliftId = (voiceId: string) =>
+  CALLEN_VOICES.find((v) => v.voiceId === voiceId);
 
 export const callenVoiceByName = (name: string) =>
   CALLEN_VOICES.find((v) => v.name.toLowerCase() === name.toLowerCase());

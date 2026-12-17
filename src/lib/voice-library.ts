@@ -1,15 +1,18 @@
-// Voice library — curated catalog for /voices and the Agent editor.
+// Voice library — curated catalog for /voices, the create-agent wizard and
+// the Agent editor.
 //
-// Soniox voices speaking Urdu, shown under Urdu names (see
-// src/lib/soniox-voices.ts). Calls run on Uplift AI with Soniox as the
-// speaking voice, so what you preview is the voice callers hear.
-// Preview clips are synthesised by Soniox on first request and cached
-// at the edge (GET /api/voices/:voice/preview).
+// Every voice is one of Uplift AI's native Pakistani Urdu voices, shown
+// under a Pakistani first name (src/lib/callen-voices.ts). Uplift runs the
+// call and speaks with the same voice, so what you preview is exactly what
+// callers hear, and it all bills to the one Uplift account.
+// Preview clips are synthesised by Uplift on first request and cached at
+// the edge (GET /api/voices/:voice/preview).
+// Catalogue: https://docs.upliftai.org/orator_voices
 
-import { SONIOX_VOICES, DEFAULT_SONIOX_VOICE_ID, type SonioxAccent } from "@/lib/soniox-voices";
+import { callenVoiceByUpliftId, callenVoiceByName } from "@/lib/callen-voices";
 
 export type VoiceLanguage = "Urdu";
-export type VoiceAccent = SonioxAccent;
+export type VoiceAccent = "Standard";
 export type VoiceGender = "Male" | "Female";
 export type VoiceAge = "Young adult" | "Adult" | "Middle aged";
 export type VoiceCategory =
@@ -19,8 +22,9 @@ export type VoiceCategory =
   | "Conversational";
 
 export type Voice = {
-  id: string;             // agents.voice_id, e.g. "soniox:Maya"
-  name: string;           // Urdu display name
+  id: string;             // agents.voice_id, e.g. "uplift:helpdesk-agent"
+  upliftId: string;       // Uplift voice id, e.g. "helpdesk-agent"
+  name: string;           // Pakistani display name
   tagline: string;
   edgeVoice: string;      // source provider label (informational only)
   rate?: string;
@@ -38,60 +42,112 @@ export type Voice = {
   audioSrc: string;
 };
 
-// Front-desk fit per voice: the first category is the headline one.
-const CATEGORIES: Record<string, VoiceCategory[]> = {
-  Maya:   ["Customer Service", "Receptionist", "Order Taking"],
-  Nina:   ["Order Taking", "Conversational"],
-  Grace:  ["Customer Service", "Receptionist"],
-  Claire: ["Receptionist", "Order Taking"],
-  Emma:   ["Conversational", "Order Taking"],
-  Mina:   ["Customer Service", "Conversational"],
-  Priya:  ["Receptionist", "Order Taking"],
-  Meera:  ["Order Taking", "Customer Service"],
-  Daniel: ["Receptionist", "Customer Service"],
-  Noah:   ["Order Taking", "Conversational"],
-  Jack:   ["Order Taking", "Customer Service"],
-  Adrian: ["Receptionist", "Customer Service"],
-  Owen:   ["Customer Service", "Conversational"],
-  Kenji:  ["Customer Service", "Receptionist"],
-  Arjun:  ["Conversational", "Order Taking"],
-  Rohan:  ["Order Taking", "Conversational"],
+// Sample lines the previews speak. Feminine / masculine first-person forms
+// match the voice, the same rule the live agent follows.
+const GREETING = "السلام علیکم! خوش آمدید۔ آج آپ کیا آرڈر کرنا چاہیں گے؟";
+const DEAL = "جی بالکل، ایک لارج پیزا اور دو ڈرنکس۔ کیا آپ ہماری فیملی ڈیل بھی دیکھنا چاہیں گے؟";
+const ADDRESS = "شکریہ! آپ کا ایڈریس کنفرم کر دیں، آپ کا آرڈر چالیس منٹ میں پہنچ جائے گا۔";
+const TABLE = "جی ضرور، آج رات آٹھ بجے چار لوگوں کے لیے ٹیبل بک کر دوں؟";
+const SORRY_F = "معذرت چاہتے ہیں، میں آپ کی شکایت مینیجر تک پہنچا دیتی ہوں۔";
+const SORRY_M = "معذرت چاہتے ہیں، میں آپ کی شکایت مینیجر تک پہنچا دیتا ہوں۔";
+
+type Entry = {
+  upliftId: string;
+  age: VoiceAge;
+  useCases: VoiceCategory[]; // first one is the headline category
+  sample: string;
+  trending?: boolean;
 };
 
-const TRENDING = new Set(["Maya", "Nina", "Daniel", "Priya", "Arjun"]);
+// Customer-support friendly voices only: warm, clear, patient.
+const CATALOG: Entry[] = [
+  // Women
+  { upliftId: "helpdesk-agent",  age: "Adult",       useCases: ["Customer Service", "Receptionist", "Order Taking"], sample: GREETING, trending: true },
+  { upliftId: "paediatrician",   age: "Adult",       useCases: ["Customer Service", "Receptionist"],                 sample: SORRY_F,  trending: true },
+  { upliftId: "news-reader",     age: "Adult",       useCases: ["Order Taking", "Customer Service"],                 sample: ADDRESS },
+  { upliftId: "late-night-rj",   age: "Young adult", useCases: ["Conversational", "Order Taking"],                   sample: DEAL,     trending: true },
+  { upliftId: "family-lawyer",   age: "Adult",       useCases: ["Receptionist", "Customer Service"],                 sample: TABLE },
+  { upliftId: "female-narrator", age: "Adult",       useCases: ["Receptionist", "Order Taking"],                     sample: GREETING },
+  // Men
+  { upliftId: "broadband-support", age: "Adult",       useCases: ["Customer Service", "Receptionist"],               sample: SORRY_M,  trending: true },
+  { upliftId: "diabetologist",     age: "Adult",       useCases: ["Customer Service", "Conversational"],             sample: ADDRESS },
+  { upliftId: "senior-anchor",     age: "Middle aged", useCases: ["Receptionist", "Customer Service"],               sample: GREETING },
+  { upliftId: "shopkeeper",        age: "Middle aged", useCases: ["Order Taking", "Conversational"],                 sample: DEAL,     trending: true },
+  { upliftId: "podcast-host",      age: "Adult",       useCases: ["Conversational", "Order Taking"],                 sample: TABLE },
+  { upliftId: "urdu-professor",    age: "Adult",       useCases: ["Receptionist", "Customer Service"],               sample: ADDRESS },
+  { upliftId: "wholesale-trader",  age: "Middle aged", useCases: ["Order Taking", "Customer Service"],               sample: GREETING },
+  { upliftId: "biryani-reviewer",  age: "Young adult", useCases: ["Order Taking", "Conversational"],                 sample: DEAL },
+];
 
-export const VOICES: Voice[] = SONIOX_VOICES.map((s) => {
-  const useCases = CATEGORIES[s.voice] ?? ["Order Taking"];
+export const VOICES: Voice[] = CATALOG.map((e) => {
+  const c = callenVoiceByUpliftId(e.upliftId);
+  if (!c) throw new Error(`Voice ${e.upliftId} is missing from callen-voices.ts`);
   return {
-    id: s.id,
-    name: s.name,
-    tagline: s.style,
-    edgeVoice: `Soniox · ${s.voice}`,
+    id: `uplift:${e.upliftId}`,
+    upliftId: e.upliftId,
+    name: c.name,
+    tagline: c.style,
+    edgeVoice: `Uplift AI · ${e.upliftId}`,
     language: "Urdu",
-    accent: s.accent,
-    gender: s.gender,
-    age: s.age,
-    category: useCases[0],
-    useCases,
-    sample: s.sample,
-    trending: TRENDING.has(s.voice),
-    audioSrc: `/api/voices/${s.voice}/preview`,
+    accent: "Standard",
+    gender: c.gender,
+    age: e.age,
+    category: e.useCases[0],
+    useCases: e.useCases,
+    sample: e.sample,
+    trending: e.trending,
+    audioSrc: `/api/voices/${e.upliftId}/preview`,
   };
 });
 
-export function getVoice(id: string): Voice | undefined {
-  return VOICES.find((v) => v.id === id);
+export const DEFAULT_VOICE_ID = "uplift:helpdesk-agent";
+
+// Agents saved before the switch to Uplift voices hold "soniox:<Voice>"
+// ids (and some older ones a bare Uplift id). Each maps to the Uplift
+// voice with the same Pakistani name, or failing that one of the same
+// gender, so old agents keep a sensible voice.
+const SONIOX_NAMES: Record<string, { name: string; gender: VoiceGender }> = {
+  Maya: { name: "Ayesha", gender: "Female" }, Nina: { name: "Hira", gender: "Female" },
+  Grace: { name: "Amna", gender: "Female" }, Claire: { name: "Mahnoor", gender: "Female" },
+  Emma: { name: "Sana", gender: "Female" }, Mina: { name: "Zainab", gender: "Female" },
+  Priya: { name: "Fatima", gender: "Female" }, Meera: { name: "Maryam", gender: "Female" },
+  Daniel: { name: "Ahmed", gender: "Male" }, Noah: { name: "Hamza", gender: "Male" },
+  Jack: { name: "Bilal", gender: "Male" }, Adrian: { name: "Usman", gender: "Male" },
+  Owen: { name: "Faisal", gender: "Male" }, Kenji: { name: "Ali", gender: "Male" },
+  Arjun: { name: "Imran", gender: "Male" }, Rohan: { name: "Saad", gender: "Male" },
+};
+
+export function normalizeVoiceId(id: string | null | undefined): string {
+  if (!id) return DEFAULT_VOICE_ID;
+  if (VOICES.some((v) => v.id === id)) return id;
+  if (VOICES.some((v) => v.upliftId === id)) return `uplift:${id}`;
+  if (id.startsWith("soniox:")) {
+    const legacy = SONIOX_NAMES[id.slice(7)];
+    const byName = legacy && callenVoiceByName(legacy.name);
+    const match =
+      (byName && VOICES.find((v) => v.upliftId === byName.voiceId)) ??
+      VOICES.find((v) => v.gender === (legacy?.gender ?? "Female"));
+    return match?.id ?? DEFAULT_VOICE_ID;
+  }
+  return id.startsWith("uplift:") ? id : DEFAULT_VOICE_ID;
 }
 
-export const DEFAULT_VOICE_ID = DEFAULT_SONIOX_VOICE_ID;
+export function getVoice(id: string): Voice | undefined {
+  const normalized = normalizeVoiceId(id);
+  return VOICES.find((v) => v.id === normalized);
+}
+
+export function voiceByUpliftId(upliftId: string): Voice | undefined {
+  return VOICES.find((v) => v.upliftId === upliftId);
+}
 
 // Template voice assignment: stable, front-desk-appropriate defaults.
 const TEMPLATE_VOICE_OVERRIDES: Record<string, string> = {
-  "tpl-fast-food-orders": "soniox:Noah",
-  "tpl-desi-takeaway": "soniox:Arjun",
-  "tpl-reservations": "soniox:Claire",
-  "tpl-catering": "soniox:Daniel",
-  "tpl-order-support": "soniox:Grace",
+  "tpl-fast-food-orders": "uplift:shopkeeper",
+  "tpl-desi-takeaway": "uplift:wholesale-trader",
+  "tpl-reservations": "uplift:family-lawyer",
+  "tpl-catering": "uplift:broadband-support",
+  "tpl-order-support": "uplift:paediatrician",
 };
 
 export function voiceForTemplateId(templateId: string): Voice {
@@ -107,11 +163,7 @@ export const CATEGORY_FILTERS: VoiceCategory[] = (
 
 export const LANGUAGE_FILTERS: VoiceLanguage[] = ["Urdu"];
 
-const _activeAccents = new Set(VOICES.map((v) => v.accent));
-export const ACCENT_FILTERS: VoiceAccent[] = (
-  ["Neutral", "South Asian"] as VoiceAccent[]
-).filter((a) => _activeAccents.has(a));
-
+export const ACCENT_FILTERS: VoiceAccent[] = ["Standard"];
 export type UseCaseCard = {
   id: VoiceCategory;
   title: string;

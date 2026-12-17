@@ -256,7 +256,7 @@ const STEP_META: Record<Step, { title: string; subtitle: string }> = {
   },
   4: {
     title: "Pick a voice",
-    subtitle: "Urdu voices from Soniox. Tap any tile to preview.",
+    subtitle: "Pakistani Urdu voices from Uplift AI. Tap any tile to preview.",
   },
 };
 
@@ -549,7 +549,7 @@ function VoicePickerRow({
         <div className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-700">
           <span aria-hidden>🇵🇰</span>
           <span>
-            {voice.gender} · {voice.accent === "Neutral" ? "Urdu" : `Urdu, ${voice.accent} accent`}
+            {voice.gender} · Urdu
           </span>
         </div>
       </div>
