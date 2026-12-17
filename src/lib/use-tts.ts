@@ -68,10 +68,10 @@ export function useTTS(voice: Voice): UseTTSResult {
       // Restart cleanly if something is already playing.
       audioRef.current?.pause();
 
-      const audio = new Audio(voice.audioSrc);
+      const audio = new Audio(voice.agentAudioSrc);
       audio.playbackRate = options?.rate ?? 1;
       audioRef.current = audio;
-      setSpokenText(sanitizeForSpeech(text || voice.sample));
+      setSpokenText(sanitizeForSpeech(text || voice.agentSample));
       setSpeaking(true);
 
       const done = () => {
@@ -94,7 +94,7 @@ export function useTTS(voice: Voice): UseTTSResult {
 
       void audio.play().catch(() => done());
     },
-    [voice.audioSrc, voice.sample]
+    [voice.agentAudioSrc, voice.agentSample]
   );
 
   return {

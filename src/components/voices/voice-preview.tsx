@@ -149,10 +149,10 @@ const ORB_PALETTES: VoiceOrbColors[] = [
 // An <audio> element can't read an error body, so when playback fails we
 // ask the preview route once more and surface its message instead of
 // failing silently.
-async function reportPreviewError(voice: Voice) {
+async function reportPreviewError(voice: Voice, src: string) {
   let reason = "The preview could not be loaded.";
   try {
-    const res = await fetch(voice.audioSrc);
+    const res = await fetch(src);
     if (!res.ok) {
       const body = (await res.json().catch(() => null)) as { error?: string } | null;
       if (body?.error) reason = body.error;
@@ -176,6 +176,9 @@ function hashSeed(id: string): number {
 
 type VoicePreviewProps = {
   voice: Voice;
+  // "sample": Uplift's own line, to judge the voice (Voices page).
+  // "agent": a restaurant line, to hear it as your agent (agent builder).
+  script?: "sample" | "agent";
   size?: Size;
   showBadge?: boolean;
   className?: string;
@@ -183,6 +186,7 @@ type VoicePreviewProps = {
 
 export function VoicePreview({
   voice,
+  script = "sample",
   size = "md",
   showBadge = true,
   className,
@@ -190,6 +194,7 @@ export function VoicePreview({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [loading, setLoading] = useState(false);
   const { currentId, setCurrent } = useVoicePlayback();
+  const src = script === "agent" ? voice.agentAudioSrc : voice.audioSrc;
   const playing = currentId === voice.id;
 
   const palette = useMemo(
@@ -236,7 +241,7 @@ export function VoicePreview({
       .catch(() => {
         setLoading(false);
         setCurrent(null);
-        void reportPreviewError(voice);
+        void reportPreviewError(voice, src);
       });
   }
 
@@ -273,7 +278,7 @@ export function VoicePreview({
     >
       <audio
         ref={audioRef}
-        src={voice.audioSrc}
+        src={src}
         preload="none"
         onEnded={() => {
           setCurrent(null);

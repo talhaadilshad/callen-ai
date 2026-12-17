@@ -249,7 +249,7 @@ function AgentStudioContent() {
                     <PreviewCall
                       agentName={selected.name}
                       colors={selected.previewColors}
-                      voiceAudioSrc={voiceForTemplateId(selected.id).audioSrc}
+                      voiceAudioSrc={voiceForTemplateId(selected.id).agentAudioSrc}
                     />
                   </motion.div>
                 )}

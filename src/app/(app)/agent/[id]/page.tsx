@@ -387,7 +387,7 @@ function AgentEditor({
               }}
               className="w-full flex items-center gap-3 rounded-2xl border border-neutral-200 hover:border-neutral-300 p-2.5 pr-3 transition-colors text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
             >
-              <VoicePreview voice={voice} size="sm" showBadge={false} />
+              <VoicePreview voice={voice} script="agent" size="sm" showBadge={false} />
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-semibold truncate">{voice.name}</p>
                 <p className="text-[11px] text-neutral-500 truncate">{voice.tagline}</p>
@@ -1094,7 +1094,7 @@ function VoicePickerSheet({
                     : "border-neutral-200 bg-white hover:border-neutral-300"
                 )}
               >
-                <VoicePreview voice={v} size="sm" showBadge={false} />
+                <VoicePreview voice={v} script="agent" size="sm" showBadge={false} />
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] font-semibold truncate">{v.name}</p>
                   <p className="text-[11px] text-neutral-500 truncate">
