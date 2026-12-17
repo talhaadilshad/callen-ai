@@ -1,20 +1,25 @@
 // Voice library — curated catalog for /voices, the create-agent wizard and
 // the Agent editor.
 //
-// Every voice is one of Uplift AI's native Pakistani Urdu voices, shown
-// under a Pakistani first name (src/lib/callen-voices.ts). Uplift runs the
-// call and speaks with the same voice, so what you preview is exactly what
-// callers hear, and it all bills to the one Uplift account.
-// Preview clips are synthesised by Uplift on first request and cached at
-// the edge (GET /api/voices/:voice/preview).
+// Every voice is one of Uplift AI's native Pakistani Urdu voices, shown with
+// Uplift's own name and description. Uplift runs the call and speaks with
+// the same voice, so what you preview is exactly what callers hear, and it
+// all bills to the one Uplift account.
+// Two previews per voice, synthesised by Uplift on first request and cached
+// at the edge (GET /api/voices/:voice/preview):
+//   - the Voices page plays Uplift's own sample line, to judge the voice
+//     itself (pronunciation, delivery);
+//   - the agent builder plays a restaurant line (?script=agent), to hear it
+//     as your agent.
 // Catalogue: https://docs.upliftai.org/orator_voices
 
-import { callenVoiceByUpliftId, callenVoiceByName } from "@/lib/callen-voices";
+import { callenVoiceByName, callenVoiceByUpliftId } from "@/lib/callen-voices";
+import { UPLIFT_VOICES } from "@/lib/uplift/voices";
 
 export type VoiceLanguage = "Urdu";
 export type VoiceAccent = "Standard";
 export type VoiceGender = "Male" | "Female";
-export type VoiceAge = "Young adult" | "Adult" | "Middle aged";
+export type VoiceAge = "Young" | "Adult" | "Senior";
 export type VoiceCategory =
   | "Order Taking"
   | "Receptionist"
@@ -24,8 +29,8 @@ export type VoiceCategory =
 export type Voice = {
   id: string;             // agents.voice_id, e.g. "uplift:helpdesk-agent"
   upliftId: string;       // Uplift voice id, e.g. "helpdesk-agent"
-  name: string;           // Pakistani display name
-  tagline: string;
+  name: string;           // Uplift's own name, shown as is
+  tagline: string;        // Uplift's own description
   edgeVoice: string;      // source provider label (informational only)
   rate?: string;
   pitch?: string;
@@ -36,69 +41,124 @@ export type Voice = {
   age: VoiceAge;
   category: VoiceCategory;
   useCases: VoiceCategory[];
-  sample: string;
+  sample: string;         // Uplift's own sample line, read on the Voices page
+  agentSample: string;    // a restaurant line, read in the agent builder
   premium?: boolean;
   trending?: boolean;
-  audioSrc: string;
+  audioSrc: string;       // plays `sample`: hear the voice as it is
+  agentAudioSrc: string;  // plays `agentSample`: hear it as your agent
 };
 
-// Sample lines the previews speak. Feminine / masculine first-person forms
-// match the voice, the same rule the live agent follows.
+// Restaurant lines for the agent builder. Feminine / masculine first-person
+// forms match the voice, the same rule the live agent follows.
 const GREETING = "السلام علیکم! خوش آمدید۔ آج آپ کیا آرڈر کرنا چاہیں گے؟";
 const DEAL = "جی بالکل، ایک لارج پیزا اور دو ڈرنکس۔ کیا آپ ہماری فیملی ڈیل بھی دیکھنا چاہیں گے؟";
 const ADDRESS = "شکریہ! آپ کا ایڈریس کنفرم کر دیں، آپ کا آرڈر چالیس منٹ میں پہنچ جائے گا۔";
-const TABLE = "جی ضرور، آج رات آٹھ بجے چار لوگوں کے لیے ٹیبل بک کر دوں؟";
 const SORRY_F = "معذرت چاہتے ہیں، میں آپ کی شکایت مینیجر تک پہنچا دیتی ہوں۔";
 const SORRY_M = "معذرت چاہتے ہیں، میں آپ کی شکایت مینیجر تک پہنچا دیتا ہوں۔";
 
 type Entry = {
   upliftId: string;
+  name: string;
+  tagline: string;
+  gender: VoiceGender;
   age: VoiceAge;
   useCases: VoiceCategory[]; // first one is the headline category
-  sample: string;
+  sample: string;            // Uplift's sample text for this voice
+  agentSample: string;
   trending?: boolean;
 };
 
-// Customer-support friendly voices only: warm, clear, patient.
+// Exactly the voices picked from Uplift's library, with Uplift's own names,
+// descriptions and sample lines (https://docs.upliftai.org/voices.json).
 const CATALOG: Entry[] = [
-  // Women
-  { upliftId: "helpdesk-agent",  age: "Adult",       useCases: ["Customer Service", "Receptionist", "Order Taking"], sample: GREETING, trending: true },
-  { upliftId: "paediatrician",   age: "Adult",       useCases: ["Customer Service", "Receptionist"],                 sample: SORRY_F,  trending: true },
-  { upliftId: "news-reader",     age: "Adult",       useCases: ["Order Taking", "Customer Service"],                 sample: ADDRESS },
-  { upliftId: "late-night-rj",   age: "Young adult", useCases: ["Conversational", "Order Taking"],                   sample: DEAL,     trending: true },
-  { upliftId: "family-lawyer",   age: "Adult",       useCases: ["Receptionist", "Customer Service"],                 sample: TABLE },
-  { upliftId: "female-narrator", age: "Adult",       useCases: ["Receptionist", "Order Taking"],                     sample: GREETING },
-  // Men
-  { upliftId: "broadband-support", age: "Adult",       useCases: ["Customer Service", "Receptionist"],               sample: SORRY_M,  trending: true },
-  { upliftId: "diabetologist",     age: "Adult",       useCases: ["Customer Service", "Conversational"],             sample: ADDRESS },
-  { upliftId: "senior-anchor",     age: "Middle aged", useCases: ["Receptionist", "Customer Service"],               sample: GREETING },
-  { upliftId: "shopkeeper",        age: "Middle aged", useCases: ["Order Taking", "Conversational"],                 sample: DEAL,     trending: true },
-  { upliftId: "podcast-host",      age: "Adult",       useCases: ["Conversational", "Order Taking"],                 sample: TABLE },
-  { upliftId: "urdu-professor",    age: "Adult",       useCases: ["Receptionist", "Customer Service"],               sample: ADDRESS },
-  { upliftId: "wholesale-trader",  age: "Middle aged", useCases: ["Order Taking", "Customer Service"],               sample: GREETING },
-  { upliftId: "biryani-reviewer",  age: "Young adult", useCases: ["Order Taking", "Conversational"],                 sample: DEAL },
+  {
+    upliftId: "senior-anchor",
+    name: "Senior Anchor",
+    tagline: "Senior veteran anchor with gravitas-heavy voice on national crisis.",
+    gender: "Male", age: "Senior",
+    useCases: ["Receptionist", "Customer Service"],
+    sample: "نور جہاں، صبیحہ خانم، اور سنتوش کمار جیسے فنکاروں نے، نہ صرف اداکاری، بلکہ فن کی دنیا میں، نئی روح پھونکی۔ انیس سو ساٹھ اور ستر کی دہائیاں، پاکستانی فلم انڈسٹری کے سنہری دور کے طور پر، جانی جاتی ہیں۔",
+    agentSample: GREETING,
+  },
+  {
+    upliftId: "helpdesk-agent",
+    name: "Helpdesk Agent",
+    tagline: "Warm school helpdesk patiently resolving a parent's fee query.",
+    gender: "Female", age: "Young",
+    useCases: ["Customer Service", "Receptionist", "Order Taking"],
+    sample: "اکثر وہاں ایسی صورت میں کچھ کمپنسیشن کی گنجائش ہوتی ہے۔ میں آپ کے لیے ابھی ٹیمپریری ہولڈ لگا دیتی ہوں یعنی آپ کی سیٹ فوراً کینسل نہیں ہوگی۔ آپ گھر والوں یا دفتر سے مشورہ کر کے اگلے چند گھنٹوں کے اندر فیصلہ کر سکتے ہیں کہ آپ کو ری بکنگ چاہیے یا ریفنڈ، اور اسی کے مطابق آپ کی درخواست آگے بڑھا دوں گی۔",
+    agentSample: GREETING,
+    trending: true,
+  },
+  {
+    upliftId: "broadband-support",
+    name: "Broadband Support",
+    tagline: "Polished telecom support: empathetic, methodical, formal Urdu register.",
+    gender: "Male", age: "Adult",
+    useCases: ["Customer Service", "Receptionist"],
+    sample: "جی بہت شکریہ فیضان صاحب۔ برائے کرم پیشنٹ آئی ڈی یا انوائس نمبر بتا دیجیے، میں سسٹم میں چیک کر لیتا ہوں۔ جی فیضان صاحب، میں دیکھ رہا ہوں کہ ایک test اور ایک consultancy فیس واقعی دوبارہ اپیئر ہو رہی ہے۔ لاگ چیک کرنے پر لگ رہا ہے کہ کیشیئر نے ایڈجسٹمنٹ کرتے وقت ریورسل نہیں لگایا بلکہ نئی انٹری ایڈ ہو گئی ہے۔",
+    agentSample: SORRY_M,
+    trending: true,
+  },
+  {
+    upliftId: "paediatrician",
+    name: "Paediatrician",
+    tagline: "Warm paediatrician educating anxious mothers with calm authority.",
+    gender: "Female", age: "Adult",
+    useCases: ["Customer Service", "Receptionist"],
+    sample: "نیند بھی خراب، پڑھائی بھی خراب، زبان بھی عجیب سی۔ تو آخر مائیں سوچتی ہیں کہ کیا کیا جائے؟ میں یہ سمجھتی ہوں کہ آج کل تقریباً ہر گھر کا یہی حال ہے۔ اسکرین ٹائم کی زیادتی کیا ہوتی ہے؟ کہ توجہ، نیند، مزاج اور زبان سیکھنے ان چاروں پر اثر ڈالتی ہے۔",
+    agentSample: SORRY_F,
+    trending: true,
+  },
+  {
+    upliftId: "diabetologist",
+    name: "Diabetologist",
+    tagline: "Plain-speaking diabetologist: calm authority and a teacher's warmth.",
+    gender: "Male", age: "Adult",
+    useCases: ["Customer Service", "Conversational"],
+    sample: "یہ جو دل کی رگیں ہوتی ہیں نا، آپ کے گھر میں جو پائپ ہوتا ہے، بالکل اس جیسی ہیں۔ کولیسٹرول اندر جم کر نالی کو تنگ کر دیتا ہے۔ اگر یہ جو پانی کا پائپ ہے، آپ کے گھر میں جو پانی کا پائپ جاتا ہے، اس میں مسلسل کچرا جمع ہوتا رہے، جمع ہوتا رہے، تو کیا پانی آپ تک پہنچے گا؟ نہیں پہنچے گا نا؟",
+    agentSample: ADDRESS,
+  },
+  {
+    upliftId: "shopkeeper",
+    name: "Shopkeeper",
+    tagline: "Charming kiryana dukandaar who haggles with warmth and swears by his scales.",
+    gender: "Male", age: "Adult",
+    useCases: ["Order Taking", "Conversational"],
+    sample: "ہاں خورشید میں بھی نا آج کل دو نمبر پنکھے آ رہے ہیں بالکل آ رہے ہیں، لیکن میں آپ کو ایک نمبر پنکھا دوں گا جھوٹ نہیں بولوں گا۔ یہ خورشید کا پنکھا آپ ساڑھے بارہ ہزار کا لے لینا مجھ سے، پچاس واٹ کا ہوگا۔ تیس واٹ کا پنکھا بھی ہے میرے پاس۔",
+    agentSample: DEAL,
+    trending: true,
+  },
+  {
+    upliftId: "urdu-professor",
+    name: "Urdu Professor",
+    tagline: "University Urdu literature professor mid-lecture: measured, erudite.",
+    gender: "Male", age: "Adult",
+    useCases: ["Receptionist", "Customer Service"],
+    sample: "مِیر، غَالِب، سودا، اِقبال اِن سب سے سیکھنا ضَرُوری ہے۔ اِن کے عِلاوہ بھی بے شُمار بڑے نام ہیں جِن سے سِیکھنا ضروری ہے۔ مگر اِن کی نَقل نہیں کرنی۔ انداز ہمیشہ اپنا ہونا چاہیے۔",
+    agentSample: ADDRESS,
+  },
 ];
 
-export const VOICES: Voice[] = CATALOG.map((e) => {
-  const c = callenVoiceByUpliftId(e.upliftId);
-  if (!c) throw new Error(`Voice ${e.upliftId} is missing from callen-voices.ts`);
-  return {
-    id: `uplift:${e.upliftId}`,
-    upliftId: e.upliftId,
-    name: c.name,
-    tagline: c.style,
-    edgeVoice: `Uplift AI · ${e.upliftId}`,
-    language: "Urdu",
-    accent: "Standard",
-    gender: c.gender,
-    age: e.age,
-    category: e.useCases[0],
-    useCases: e.useCases,
-    sample: e.sample,
-    trending: e.trending,
-    audioSrc: `/api/voices/${e.upliftId}/preview`,
-  };
-});
+export const VOICES: Voice[] = CATALOG.map((e) => ({
+  id: `uplift:${e.upliftId}`,
+  upliftId: e.upliftId,
+  name: e.name,
+  tagline: e.tagline,
+  edgeVoice: `Uplift AI · ${e.upliftId}`,
+  language: "Urdu",
+  accent: "Standard",
+  gender: e.gender,
+  age: e.age,
+  category: e.useCases[0],
+  useCases: e.useCases,
+  sample: e.sample,
+  agentSample: e.agentSample,
+  trending: e.trending,
+  audioSrc: `/api/voices/${e.upliftId}/preview`,
+  agentAudioSrc: `/api/voices/${e.upliftId}/preview?script=agent`,
+}));
 
 export const DEFAULT_VOICE_ID = "uplift:helpdesk-agent";
 
@@ -117,19 +177,26 @@ const SONIOX_NAMES: Record<string, { name: string; gender: VoiceGender }> = {
   Arjun: { name: "Imran", gender: "Male" }, Rohan: { name: "Saad", gender: "Male" },
 };
 
+function firstOfGender(gender: VoiceGender | undefined): string {
+  return VOICES.find((v) => v.gender === (gender ?? "Female"))?.id ?? DEFAULT_VOICE_ID;
+}
+
+// Always returns a catalog id. Voices that are no longer offered map to a
+// catalog voice of the same gender, so the editor and the call agree.
 export function normalizeVoiceId(id: string | null | undefined): string {
   if (!id) return DEFAULT_VOICE_ID;
   if (VOICES.some((v) => v.id === id)) return id;
-  if (VOICES.some((v) => v.upliftId === id)) return `uplift:${id}`;
   if (id.startsWith("soniox:")) {
     const legacy = SONIOX_NAMES[id.slice(7)];
     const byName = legacy && callenVoiceByName(legacy.name);
-    const match =
-      (byName && VOICES.find((v) => v.upliftId === byName.voiceId)) ??
-      VOICES.find((v) => v.gender === (legacy?.gender ?? "Female"));
-    return match?.id ?? DEFAULT_VOICE_ID;
+    const match = byName && VOICES.find((v) => v.upliftId === byName.voiceId);
+    return match?.id ?? firstOfGender(legacy?.gender);
   }
-  return id.startsWith("uplift:") ? id : DEFAULT_VOICE_ID;
+  const bare = id.startsWith("uplift:") ? id.slice(7) : id;
+  if (VOICES.some((v) => v.upliftId === bare)) return `uplift:${bare}`;
+  const gender =
+    callenVoiceByUpliftId(bare)?.gender ?? UPLIFT_VOICES.find((v) => v.id === bare)?.gender;
+  return gender ? firstOfGender(gender) : DEFAULT_VOICE_ID;
 }
 
 export function getVoice(id: string): Voice | undefined {
@@ -144,8 +211,8 @@ export function voiceByUpliftId(upliftId: string): Voice | undefined {
 // Template voice assignment: stable, front-desk-appropriate defaults.
 const TEMPLATE_VOICE_OVERRIDES: Record<string, string> = {
   "tpl-fast-food-orders": "uplift:shopkeeper",
-  "tpl-desi-takeaway": "uplift:wholesale-trader",
-  "tpl-reservations": "uplift:family-lawyer",
+  "tpl-desi-takeaway": "uplift:diabetologist",
+  "tpl-reservations": "uplift:helpdesk-agent",
   "tpl-catering": "uplift:broadband-support",
   "tpl-order-support": "uplift:paediatrician",
 };

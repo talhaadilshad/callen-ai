@@ -1,7 +1,9 @@
-// GET /api/voices/:voice/preview — an MP3 of a catalog voice reading its
-// Urdu sample line, synthesised by Uplift AI (the same voice the agents
-// speak with on calls). Only catalog voices and their fixed sample text
-// are accepted, so this is not an open text-to-speech endpoint, and the
+// GET /api/voices/:voice/preview — an MP3 of a catalog voice, synthesised
+// by Uplift AI (the same voice the agents speak with on calls).
+//   default         Uplift's own sample line for the voice (Voices page)
+//   ?script=agent   a restaurant line (the agent builder)
+// Only catalog voices and their fixed lines are accepted, so this is not
+// an open text-to-speech endpoint, and the
 // response is cached at the edge for a year, so each voice costs one
 // synthesis per deployment region.
 // https://docs.upliftai.org/api-reference/endpoint/text-to-speech
@@ -12,7 +14,7 @@ import { voiceByUpliftId } from "@/lib/voice-library";
 const UPLIFT_TTS_URL = "https://api.upliftai.org/v1/synthesis/text-to-speech";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
@@ -20,6 +22,8 @@ export async function GET(
   if (!voice) {
     return NextResponse.json({ error: "Unknown voice." }, { status: 404 });
   }
+  const text =
+    request.nextUrl.searchParams.get("script") === "agent" ? voice.agentSample : voice.sample;
   const apiKey = process.env.UPLIFT_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
@@ -31,7 +35,7 @@ export async function GET(
   const res = await fetch(UPLIFT_TTS_URL, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ voiceId: voice.upliftId, text: voice.sample, outputFormat: "MP3_22050_64" }),
+    body: JSON.stringify({ voiceId: voice.upliftId, text, outputFormat: "MP3_22050_64" }),
     cache: "no-store",
   }).catch(() => null);
 

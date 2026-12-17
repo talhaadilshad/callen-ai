@@ -540,7 +540,7 @@ function VoicePickerRow({
           : "border-neutral-200 bg-white hover:border-neutral-300"
       )}
     >
-      <VoicePreview voice={voice} size="sm" showBadge={false} />
+      <VoicePreview voice={voice} script="agent" size="sm" showBadge={false} />
       <div className="flex-1 min-w-0">
         <p className="text-[13px] font-semibold text-neutral-950 truncate tracking-tight">
           {voice.name}

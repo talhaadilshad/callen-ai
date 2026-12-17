@@ -8,17 +8,16 @@
 //   "<uplift voice id>"  -> same, older bare form
 //   "soniox:<Voice>"     -> agents saved before the switch to Uplift
 //                           voices; mapped to the matching Uplift voice
+// A voice that has left the catalog maps to a catalog voice of the same
+// gender (normalizeVoiceId), so the call always uses the voice the
+// dashboard shows.
 // Anything else (null, an old slug) gets the default voice.
 
 import { normalizeVoiceId, getVoice, DEFAULT_VOICE_ID } from "@/lib/voice-library";
-import { UPLIFT_VOICES } from "@/lib/uplift/voices";
 
 export type VoiceGender = "Female" | "Male";
 
 function upliftIdFor(voiceId: string | null | undefined): string {
-  // Early agents may hold an Uplift voice that is no longer in the catalog.
-  const bareLegacy = voiceId?.startsWith("uplift:") ? voiceId.slice(7) : voiceId;
-  if (bareLegacy && UPLIFT_VOICES.some((v) => v.id === bareLegacy)) return bareLegacy;
   const normalized = normalizeVoiceId(voiceId);
   const bare = normalized.startsWith("uplift:") ? normalized.slice(7) : normalized;
   return bare || DEFAULT_VOICE_ID.slice(7);
@@ -27,10 +26,7 @@ function upliftIdFor(voiceId: string | null | undefined): string {
 // Gender of the voice an agent will speak with. Urdu verbs agree with the
 // speaker (karti hoon vs karta hoon), so the agent has to be told.
 export function voiceGender(voiceId: string | null | undefined): VoiceGender {
-  const voice = getVoice(normalizeVoiceId(voiceId));
-  if (voice) return voice.gender;
-  const legacy = UPLIFT_VOICES.find((v) => v.id === upliftIdFor(voiceId));
-  return legacy?.gender ?? "Female";
+  return getVoice(normalizeVoiceId(voiceId))?.gender ?? "Female";
 }
 // Grammar rule appended to the agent's instructions so first-person Urdu
 // matches the voice callers hear.

@@ -107,7 +107,7 @@ export function VoiceDetailSheet({ voice, onOpenChange }: Props) {
           <section>
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] uppercase tracking-widest font-semibold text-neutral-500">
-                Sample script
+                What you hear
               </h3>
               <button
                 type="button"
