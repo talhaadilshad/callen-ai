@@ -43,7 +43,7 @@ export async function POST(
   }
   if (!isUpliftConfigured()) {
     return NextResponse.json(
-      { error: "Voice runtime is not configured (UPLIFT_API_KEY missing)." },
+      { error: "Voice runtime is not configured." },
       { status: 503 }
     );
   }

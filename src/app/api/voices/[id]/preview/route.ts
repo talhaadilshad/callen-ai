@@ -27,7 +27,7 @@ export async function GET(
   const apiKey = process.env.UPLIFT_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "Voice previews are not configured (UPLIFT_API_KEY missing)." },
+      { error: "Voice previews are not configured." },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
@@ -44,10 +44,10 @@ export async function GET(
     const detail = res ? (await res.text().catch(() => "")).slice(0, 200) : "network error";
     const message =
       status === 402
-        ? "The Uplift account is out of credit. Add credit in the Uplift portal to enable previews."
+        ? "The voice account is out of credit, so previews are paused."
         : status === 401 || status === 403
-          ? "Uplift rejected the API key. Check UPLIFT_API_KEY in Vercel."
-          : `Uplift could not generate the preview (${status ?? "no response"}): ${detail}`;
+          ? "The voice service rejected the API key."
+          : `The voice preview could not be generated (${status ?? "no response"}): ${detail}`;
     // Not cached: it should start working as soon as the account does.
     return NextResponse.json({ error: message }, { status: 502, headers: { "Cache-Control": "no-store" } });
   }
