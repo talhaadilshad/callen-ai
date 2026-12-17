@@ -52,7 +52,7 @@ export async function POST(
   const runtime = runtimeForLanguage(agent.language);
   if (!isRuntimeConfigured(runtime)) {
     return NextResponse.json(
-      { error: `Voice runtime is not configured (${runtimeEnvVar(runtime)} missing).` },
+      { error: runtime === "uplift" ? "Voice runtime is not configured." : `Voice runtime is not configured (${runtimeEnvVar(runtime)} missing).` },
       { status: 503 }
     );
   }

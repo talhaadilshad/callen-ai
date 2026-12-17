@@ -256,7 +256,7 @@ const STEP_META: Record<Step, { title: string; subtitle: string }> = {
   },
   4: {
     title: "Pick a voice",
-    subtitle: "Pakistani Urdu voices from Uplift AI. Tap any tile to preview.",
+    subtitle: "Pakistani Urdu voices. Tap any tile to preview.",
   },
 };
 

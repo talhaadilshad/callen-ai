@@ -28,7 +28,7 @@ export async function GET(
 
   const apiKey = process.env.UPLIFT_API_KEY;
   if (!apiKey) {
-    return NextResponse.json({ error: "Voice samples are not configured (UPLIFT_API_KEY missing)." }, { status: 503 });
+    return NextResponse.json({ error: "Voice samples are not configured." }, { status: 503 });
   }
 
   // The agent speaks in its own voice; the caller in a contrasting one.
@@ -46,10 +46,10 @@ export async function GET(
     const detail = res ? (await res.text().catch(() => "")).slice(0, 200) : "network error";
     const message =
       status === 402
-        ? "The Uplift account is out of credit."
+        ? "The voice account is out of credit."
         : status === 401 || status === 403
-          ? "Uplift rejected the API key."
-          : `Uplift could not generate the sample (${status ?? "no response"}): ${detail}`;
+          ? "The voice service rejected the API key."
+          : `The sample could not be generated (${status ?? "no response"}): ${detail}`;
     // Not cached: it should start working as soon as the account does.
     return NextResponse.json({ error: message }, { status: 502, headers: { "Cache-Control": "no-store" } });
   }

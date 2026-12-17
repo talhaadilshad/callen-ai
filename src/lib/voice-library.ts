@@ -151,7 +151,7 @@ export const VOICES: Voice[] = CATALOG.map((e) => ({
   upliftId: e.upliftId,
   name: e.name,
   tagline: e.tagline,
-  edgeVoice: `Uplift AI · ${e.upliftId}`,
+  edgeVoice: "Callen voice",
   language: "Urdu",
   accent: "Standard",
   gender: e.gender,
@@ -166,7 +166,7 @@ export const VOICES: Voice[] = CATALOG.map((e) => ({
 }));
 
 // Samples made in Uplift's studio for Callen's niche, played exactly as
-// recorded (public/voices/uplift/sample-N.mp3): no script, no synthesis.
+// recorded (public/voices/recorded/sample-N.mp3): no script, no synthesis.
 // Listen-only on the Voices page until their Uplift voice ids are known.
 const SAMPLE_NAMES: Record<VoiceGender, string[]> = {
   Female: ["Hira", "Zainab", "Fatima", "Maryam", "Amna", "Mahnoor", "Rabia", "Iqra"],
@@ -180,13 +180,13 @@ export const SAMPLE_VOICES: Voice[] = (() => {
   const used: Record<VoiceGender, number> = { Female: 0, Male: 0 };
   return SAMPLE_GENDERS.map((gender, i) => {
     const name = SAMPLE_NAMES[gender][used[gender]++];
-    const src = `/voices/uplift/sample-${i + 1}.mp3`;
+    const src = `/voices/recorded/sample-${i + 1}.mp3`;
     return {
       id: `sample:${i + 1}`,
       upliftId: "",
       name,
-      tagline: "Recorded in Uplift for restaurant calls.",
-      edgeVoice: "Uplift AI · recorded sample",
+      tagline: "",
+      edgeVoice: "Recorded sample",
       language: "Urdu",
       accent: "Standard",
       gender,

@@ -84,9 +84,11 @@ export function VoiceDetailSheet({ voice, onOpenChange }: Props) {
                   <Sparkles className="size-4 text-amber-500" />
                 )}
               </div>
-              <p className="text-[13px] text-neutral-600 mt-0.5 leading-snug">
-                {voice.tagline}
-              </p>
+              {voice.tagline && (
+                <p className="text-[13px] text-neutral-600 mt-0.5 leading-snug">
+                  {voice.tagline}
+                </p>
+              )}
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-700">
                   <span aria-hidden>{flag}</span>

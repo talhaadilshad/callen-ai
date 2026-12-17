@@ -48,7 +48,7 @@ export async function uplift<T = unknown>(
         ? String((json as { message?: unknown; error?: unknown }).message ??
             (json as { error?: unknown }).error)
         : text) || res.statusText;
-    throw new UpliftError(`Uplift ${method} ${path} failed (${res.status}): ${detail}`, res.status);
+    throw new UpliftError(`Voice runtime ${method} ${path} failed (${res.status}): ${detail}`, res.status);
   }
   return json as T;
 }

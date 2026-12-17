@@ -427,7 +427,7 @@ function RequestNumberDialog({
 function upliftMailto(r: AdminRequest): string {
   const subject = `Dedicated number request for assistant ${r.upliftAssistantId ?? ""}`.trim();
   const body = [
-    "Assalam o Alaikum Uplift team,",
+    "Assalam o Alaikum,",
     "",
     "Please assign a dedicated Pakistani number with inbound calls to this assistant:",
     "",
@@ -457,7 +457,7 @@ function AdminRequestsPanel({
         <span className="text-[11px] text-neutral-500">({requests.length} open, all workspaces)</span>
       </div>
       <p className="text-[12px] text-neutral-500 mb-4">
-        Only platform admins see this. Email Uplift for each request, then enter the number they assign.
+        Only platform admins see this. Email the voice provider for each request, then enter the number they assign.
       </p>
       {requests.length === 0 ? (
         <p className="text-[13px] text-neutral-500">No open requests.</p>
@@ -511,7 +511,7 @@ function AdminRequestRow({
             {r.requestedBy ? ` by ${r.requestedBy}` : ""} · City: {r.preferredCity ?? "any"}
           </p>
           <p className="text-[11px] text-neutral-500 font-mono mt-1 break-all">
-            Uplift assistant: {r.upliftAssistantId ?? "not published"}
+            Assistant ID: {r.upliftAssistantId ?? "not published"}
           </p>
           {r.note && <p className="text-[12px] text-neutral-700 mt-1">Note: {r.note}</p>}
         </div>
@@ -520,14 +520,14 @@ function AdminRequestRow({
           className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-neutral-200 hover:border-neutral-300 text-[12px] font-medium"
         >
           <Mail className="size-3.5" />
-          Email Uplift
+          Email provider
         </a>
       </div>
       <div className="flex items-center gap-2 mt-3">
         <Input
           value={e164}
           onChange={(e) => setE164(e.target.value)}
-          placeholder="Number Uplift assigned, e.g. +92511234567"
+          placeholder="Number the provider assigned, e.g. +92511234567"
           className="h-9 bg-white border-neutral-200 text-[13px] max-w-xs"
         />
         <button
