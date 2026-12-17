@@ -48,6 +48,9 @@ export type Voice = {
   trending?: boolean;
   audioSrc: string;       // plays `sample`: hear the voice as it is
   agentAudioSrc: string;  // plays `agentSample`: hear it as your agent
+  // Recorded samples made in Uplift: listen-only on the Voices page, not
+  // offered to agents (no voice id to run calls with yet).
+  listenOnly?: boolean;
 };
 
 // Restaurant lines for the agent builder. Feminine / masculine first-person
@@ -161,6 +164,46 @@ export const VOICES: Voice[] = CATALOG.map((e) => ({
   audioSrc: `/api/voices/${e.upliftId}/preview`,
   agentAudioSrc: `/api/voices/${e.upliftId}/preview?script=agent`,
 }));
+
+// Samples made in Uplift's studio for Callen's niche, played exactly as
+// recorded (public/voices/uplift/sample-N.mp3): no script, no synthesis.
+// Listen-only on the Voices page until their Uplift voice ids are known.
+const SAMPLE_NAMES: Record<VoiceGender, string[]> = {
+  Female: ["Hira", "Zainab", "Fatima", "Maryam", "Amna", "Mahnoor", "Rabia", "Iqra"],
+  Male: ["Usman", "Hamza", "Bilal", "Imran", "Ali", "Saad", "Tariq", "Danish"],
+};
+const SAMPLE_GENDERS: VoiceGender[] = [
+  "Male", "Male", "Female", "Female", "Female", "Female", "Male", "Female",
+];
+
+export const SAMPLE_VOICES: Voice[] = (() => {
+  const used: Record<VoiceGender, number> = { Female: 0, Male: 0 };
+  return SAMPLE_GENDERS.map((gender, i) => {
+    const name = SAMPLE_NAMES[gender][used[gender]++];
+    const src = `/voices/uplift/sample-${i + 1}.mp3`;
+    return {
+      id: `sample:${i + 1}`,
+      upliftId: "",
+      name,
+      tagline: "Recorded in Uplift for restaurant calls.",
+      edgeVoice: "Uplift AI · recorded sample",
+      language: "Urdu",
+      accent: "Standard",
+      gender,
+      age: "Adult",
+      category: "Customer Service",
+      useCases: ["Customer Service", "Order Taking"],
+      sample: "",
+      agentSample: "",
+      audioSrc: src,
+      agentAudioSrc: src,
+      listenOnly: true,
+    } satisfies Voice;
+  });
+})();
+
+// Everything the Voices page lists: the agent voices, then the samples.
+export const LIBRARY_VOICES: Voice[] = [...VOICES, ...SAMPLE_VOICES];
 
 export const DEFAULT_VOICE_ID = "uplift:helpdesk-agent";
 

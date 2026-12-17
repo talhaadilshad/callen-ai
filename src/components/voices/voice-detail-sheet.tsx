@@ -103,7 +103,8 @@ export function VoiceDetailSheet({ voice, onOpenChange }: Props) {
 
         {/* Scrollable body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-          {/* Sample script */}
+          {/* Sample script (recorded samples have no fixed text) */}
+          {voice.sample && (
           <section>
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] uppercase tracking-widest font-semibold text-neutral-500">
@@ -135,6 +136,7 @@ export function VoiceDetailSheet({ voice, onOpenChange }: Props) {
               </p>
             </div>
           </section>
+          )}
 
           {/* Use cases */}
           <section>
@@ -175,7 +177,8 @@ export function VoiceDetailSheet({ voice, onOpenChange }: Props) {
             </div>
           </section>
 
-          {/* Assign to agent */}
+          {/* Assign to agent (recorded samples are listen-only) */}
+          {!voice.listenOnly && (
           <section>
             <h3 className="text-[11px] uppercase tracking-widest font-semibold text-neutral-500 mb-2">
               Assign to
@@ -199,6 +202,7 @@ export function VoiceDetailSheet({ voice, onOpenChange }: Props) {
               <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-neutral-500 pointer-events-none" />
             </div>
           </section>
+          )}
         </div>
 
         {/* Footer */}
@@ -210,9 +214,11 @@ export function VoiceDetailSheet({ voice, onOpenChange }: Props) {
           >
             Cancel
           </Button>
-          <Button className="rounded-full" onClick={assign}>
-            Use this voice
-          </Button>
+          {!voice.listenOnly && (
+            <Button className="rounded-full" onClick={assign}>
+              Use this voice
+            </Button>
+          )}
         </div>
       </SheetContent>
     </Sheet>

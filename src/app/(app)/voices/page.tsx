@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  VOICES,
+  LIBRARY_VOICES,
   TRENDING_VOICES,
   USE_CASE_CARDS,
   CATEGORY_FILTERS,
@@ -63,16 +63,16 @@ export default function VoicesPage() {
   const [openId, setOpenId] = useState<string | null>(null);
   const useCaseScrollRef = useRef<HTMLDivElement>(null);
 
-  const openVoice = openId ? VOICES.find((v) => v.id === openId) ?? null : null;
+  const openVoice = openId ? LIBRARY_VOICES.find((v) => v.id === openId) ?? null : null;
 
   const visibleVoices = useMemo(() => {
-    let list = VOICES;
+    let list = LIBRARY_VOICES;
     if (tab === "my") {
       // No user-cloned voices yet — the "My Voices" tab shows just the empty state.
       list = [];
     } else if (tab === "default") {
       // Default voices: the built-in library.
-      list = VOICES.filter((v) => !v.premium);
+      list = LIBRARY_VOICES.filter((v) => !v.premium);
     }
     if (search) {
       const q = search.toLowerCase();
