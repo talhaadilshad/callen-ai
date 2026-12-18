@@ -372,18 +372,18 @@ const EVENT_TEMPLATES: Array<{
   action: string;
   subject: () => string;
 }> = [
-  { icon: Phone,        tile: "bg-emerald-50 text-emerald-700", action: "Cheezious agent answered a call from", subject: () => `+92 31${rand(0, 9)} ${randDigits(7)}` },
+  { icon: Phone,        tile: "bg-emerald-50 text-emerald-700", action: "Domino's agent answered a call from", subject: () => `+92 31${rand(0, 9)} ${randDigits(7)}` },
   { icon: ShoppingBag,  tile: "bg-indigo-50 text-indigo-700",   action: "Foodpanda order synced:",              subject: () => `CZ-${rand(7000, 7999)}` },
   { icon: BookOpenText, tile: "bg-amber-50 text-amber-700",     action: "Knowledge base indexed:",              subject: () => pick(["Promotions_June.pdf", "Menu_v3.pdf", "Delivery_FAQ.txt", "Allergens.pdf"]) },
   { icon: ArrowRightLeft, tile: "bg-rose-50 text-rose-700",     action: "Call escalated to manager:",           subject: () => pick(["spice complaint", "missing item", "late delivery", "refund request"]) },
   { icon: CheckCircle2, tile: "bg-emerald-50 text-emerald-700", action: "WhatsApp template approved by Meta:",  subject: () => pick(["order_confirmation_v3", "rider_on_the_way", "review_request"]) },
   { icon: UsersIcon,    tile: "bg-blue-50 text-blue-700",       action: "Teammate joined the workspace:",       subject: () => pick(["Hassan Raza · Manager", "Sara Iqbal · Viewer", "Bilal Ahmed · Manager"]) },
-  { icon: CreditCard,   tile: "bg-violet-50 text-violet-700",   action: "Stripe payment captured:",             subject: () => `Rs. ${rand(800, 3500).toLocaleString()} · ${pick(["Cheezious", "Lahore Smile", "Hardee's"])}` },
+  { icon: CreditCard,   tile: "bg-violet-50 text-violet-700",   action: "Stripe payment captured:",             subject: () => `Rs. ${rand(800, 3500).toLocaleString()} · ${pick(["Domino's F-7", "Domino's Gulberg", "Domino's DHA"])}` },
   { icon: Mic,          tile: "bg-amber-50 text-amber-700",     action: "Whisper STT processed",                subject: () => `${rand(8, 32)}s of Urdu audio` },
   { icon: Boxes,        tile: "bg-blue-50 text-blue-700",       action: "Foodpanda integration synced",         subject: () => `${rand(3, 12)} menu items updated` },
-  { icon: Calendar,     tile: "bg-violet-50 text-violet-700",   action: "Appointment booked:",                  subject: () => `Lahore Smile · ${pick(["Tomorrow 11:00", "Friday 4:30", "Monday 10:15"])}` },
+  { icon: Calendar,     tile: "bg-violet-50 text-violet-700",   action: "Catering order booked:",               subject: () => `Domino's · ${pick(["Tomorrow 11:00", "Friday 4:30", "Monday 10:15"])}` },
   { icon: Activity,     tile: "bg-neutral-100 text-neutral-700", action: "Daily summary ready:",                subject: () => `${rand(120, 200)} calls · ${rand(78, 92)}% resolved` },
-  { icon: Webhook,      tile: "bg-neutral-100 text-neutral-700", action: "Webhook delivered:",                  subject: () => `call.completed -> ${pick(["api.cheezious.pk", "hooks.zapier.com"])}` },
+  { icon: Webhook,      tile: "bg-neutral-100 text-neutral-700", action: "Webhook delivered:",                  subject: () => `call.completed -> ${pick(["api.dominos.com.pk", "hooks.zapier.com"])}` },
 ];
 
 function rand(lo: number, hi: number): number {

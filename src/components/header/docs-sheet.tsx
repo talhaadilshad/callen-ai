@@ -57,7 +57,7 @@ const DOCS: Category[] = [
       {
         id: "start-1",
         title: "Your first 5 minutes on Callen",
-        body: "Open the sidebar and pick Agents to spin up your first voice agent. Most teams start by cloning the template that matches their business (Cheezious Order Agent, Hotel Reservation, Customer Support Pro). The template ships with a workflow, voice, and starter prompts you can tune.\n\nOnce the agent is published, head to Phone Numbers to buy a Pakistani +92 number or port your existing landline. Assign the number to the agent and the line is live.",
+        body: "Open the sidebar and pick Agents to spin up your first voice agent. Most teams start by cloning the template that matches their business (Domino's Order Agent, Hotel Reservation, Customer Support Pro). The template ships with a workflow, voice, and starter prompts you can tune.\n\nOnce the agent is published, head to Phone Numbers to buy a Pakistani +92 number or port your existing landline. Assign the number to the agent and the line is live.",
         href: "/agent",
         hrefLabel: "Open Agents",
       },

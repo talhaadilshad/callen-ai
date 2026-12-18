@@ -84,33 +84,13 @@ export type KbDocument = {
 export const tenants: Tenant[] = [
   {
     id: "t1",
-    name: "Cheezious",
+    name: "Domino's",
     plan: "pro",
     status: "active",
-    logoColor: "#F59E0B",
-    description: "Pakistan's popular pizza and burger chain",
+    logoColor: "#006491",
+    description: "Pizza delivery across Pakistan",
     avatarGradient:
-      "radial-gradient(circle at 28% 30%, #fde68a 0%, transparent 38%), radial-gradient(circle at 75% 38%, #fb7185 0%, transparent 45%), radial-gradient(circle at 55% 80%, #c084fc 0%, transparent 50%), linear-gradient(135deg, #fb923c, #db2777 70%, #7e22ce)",
-  },
-  {
-    id: "t2",
-    name: "Lahore Smile Clinic",
-    plan: "pro",
-    status: "active",
-    logoColor: "#10B981",
-    description: "Dental clinic in DHA Lahore",
-    avatarGradient:
-      "radial-gradient(circle at 25% 25%, #5eead4 0%, transparent 40%), radial-gradient(circle at 75% 75%, #1e40af 0%, transparent 55%), radial-gradient(circle at 55% 50%, #2563eb 0%, transparent 60%), linear-gradient(135deg, #0ea5e9, #1e3a8a)",
-  },
-  {
-    id: "t3",
-    name: "Islamabad Tech Solutions",
-    plan: "enterprise",
-    status: "active",
-    logoColor: "#3B82F6",
-    description: "Outsourced support for SaaS startups",
-    avatarGradient:
-      "radial-gradient(circle at 30% 30%, #f3f4f6 0%, transparent 40%), radial-gradient(circle at 65% 70%, #71717a 0%, transparent 55%), linear-gradient(135deg, #9ca3af, #3f3f46 70%, #18181b)",
+      "radial-gradient(circle at 28% 30%, #7dd3fc 0%, transparent 38%), radial-gradient(circle at 75% 70%, #e31837 0%, transparent 50%), linear-gradient(135deg, #0284c7, #006491 60%, #1e3a8a)",
   },
 ];
 
@@ -118,21 +98,21 @@ export const currentUser: User = {
   id: "u1",
   tenantId: "t1",
   name: "Muhammad Talha Dilshad",
-  email: "talha@cheezious.com.pk",
+  email: "talha@dominos.com.pk",
   role: "admin",
 };
 
 export const agentConfigs: AgentConfig[] = [
   {
-    id: "a1", tenantId: "t1", name: "Cheezious Order Agent",
+    id: "a1", tenantId: "t1", name: "Domino's Order Agent",
     voiceId: "voice_ur_amna", voiceName: "Amna (Urdu)",
-    languages: ["ur", "en"], systemPrompt: "You are the AI call agent for Cheezious, Pakistan's popular pizza and burger chain. Be respectful, professional, and structured. Greet warmly with 'assalam alaikum' and 'khush amdeed'. Ask one question at a time. Confirm each item back to the caller. Suggest the relevant deal once, never push. Verify the delivery address. Restate the full order with total, payment method, and ETA before closing. Use polite forms (ji, shukria, bilkul). Default to Urdu, switch the moment the caller does. Keep each response under 25 words.",
+    languages: ["ur", "en"], systemPrompt: "You are the AI call agent for Domino's, Pakistan's popular pizza and burger chain. Be respectful, professional, and structured. Greet warmly with 'assalam alaikum' and 'khush amdeed'. Ask one question at a time. Confirm each item back to the caller. Suggest the relevant deal once, never push. Verify the delivery address. Restate the full order with total, payment method, and ETA before closing. Use polite forms (ji, shukria, bilkul). Default to Urdu, switch the moment the caller does. Keep each response under 25 words.",
     isActive: true, version: 7,
   },
   {
-    id: "a2", tenantId: "t2", name: "Lahore Smile Clinic Receptionist",
+    id: "a2", tenantId: "t1", name: "Domino's Support Agent",
     voiceId: "voice_en_zara", voiceName: "Zara (English)",
-    languages: ["en", "ur"], systemPrompt: "You are the receptionist for Lahore Smile Clinic. Help patients book appointments, reschedule, and answer FAQs about services and pricing.",
+    languages: ["en", "ur"], systemPrompt: "You are the support agent for Domino's. Help callers track orders, handle complaints about late or missing items, and answer FAQs about deals and delivery areas.",
     isActive: true, version: 3,
   },
 ];
@@ -173,7 +153,7 @@ export const calls: Call[] = generateCalls();
 
 // Sample transcript for one call (for the detail page)
 export const sampleTranscript: TranscriptSegment[] = [
-  { speaker: "agent",  text: "Assalam alaikum, Cheezious mein khush amdeed. Bataiye kya pasand karain gay?", language: "ur", ts: 0.5,  confidence: 0.98 },
+  { speaker: "agent",  text: "Assalam alaikum, Domino's mein khush amdeed. Bataiye kya pasand karain gay?", language: "ur", ts: 0.5,  confidence: 0.98 },
   { speaker: "caller", text: "Walaikum salam. Ek peri peri pizza medium aur cheesy fries.", language: "ur", ts: 5.0,  confidence: 0.94 },
   { speaker: "agent",  text: "Bohat acha. Drink ke sath deal len gay? Pepsi 1.5 litre sirf 150 rupay mein.", language: "ur", ts: 9.5,  confidence: 0.97 },
   { speaker: "caller", text: "Haan Pepsi add kar dein.", language: "ur", ts: 14.0, confidence: 0.96 },
@@ -183,8 +163,8 @@ export const sampleTranscript: TranscriptSegment[] = [
 ];
 
 export const tools: Tool[] = [
-  { id: "tl1", tenantId: "t1", name: "createOrder", description: "Create a new food order in the POS system", endpoint: "https://api.cheezious.com.pk/orders", schema: { type: "object", properties: { items: { type: "array" }, address: { type: "string" } } }, invocationsLast30d: 142 },
-  { id: "tl2", tenantId: "t1", name: "checkDeliveryStatus", description: "Look up the status of an existing order", endpoint: "https://api.cheezious.com.pk/orders/status", schema: { type: "object", properties: { orderId: { type: "string" } } }, invocationsLast30d: 87 },
+  { id: "tl1", tenantId: "t1", name: "createOrder", description: "Create a new food order in the POS system", endpoint: "https://api.dominos.com.pk/orders", schema: { type: "object", properties: { items: { type: "array" }, address: { type: "string" } } }, invocationsLast30d: 142 },
+  { id: "tl2", tenantId: "t1", name: "checkDeliveryStatus", description: "Look up the status of an existing order", endpoint: "https://api.dominos.com.pk/orders/status", schema: { type: "object", properties: { orderId: { type: "string" } } }, invocationsLast30d: 87 },
   { id: "tl3", tenantId: "t1", name: "transferToHuman", description: "Transfer the call to a human agent", endpoint: "internal://escalate", schema: { type: "object", properties: { reason: { type: "string" } } }, invocationsLast30d: 14 },
 ];
 
@@ -324,7 +304,7 @@ export const liveCalls: LiveCall[] = [
     startedSecondsAgo: 14,
     loopLength: 56,
     turns: [
-      { speaker: "agent",  ts: 0.5,  duration: 2.5, lang: "ur", text: "Hello, Cheezious. Aaj kya order karna hai?" },
+      { speaker: "agent",  ts: 0.5,  duration: 2.5, lang: "ur", text: "Hello, Domino's. Aaj kya order karna hai?" },
       { speaker: "caller", ts: 4.0,  duration: 3.2, lang: "ur", text: "Bhai, ek peri peri pizza aur cheesy fries de do." },
       { speaker: "agent",  ts: 8.0,  duration: 3.0, lang: "ur", text: "Done. Drink lenge sath? Coke chhoti 90 rupees mein hai." },
       { speaker: "caller", ts: 12.0, duration: 1.8, lang: "ur", text: "Haan ek Coke chhota." },
@@ -364,14 +344,14 @@ export const liveCalls: LiveCall[] = [
     startedSecondsAgo: 47,
     loopLength: 50,
     turns: [
-      { speaker: "agent",  ts: 0.5,  duration: 2.5, lang: "en", text: "Hello, Cheezious. Amna here." },
+      { speaker: "agent",  ts: 0.5,  duration: 2.5, lang: "en", text: "Hello, Domino's. Amna here." },
       { speaker: "caller", ts: 3.8,  duration: 4.5, lang: "en", text: "Hey, I placed an order like an hour back, CH-7714. Still hasn't shown up." },
       { speaker: "agent",  ts: 9.5,  duration: 3.0, lang: "en", text: "Sorry about that, let me pull up CH-7714 quickly." },
       { speaker: "agent",  ts: 13.5, duration: 4.8, lang: "en", text: "Your rider left the kitchen 8 minutes ago, he is 2 km out. About 6 minutes." },
       { speaker: "caller", ts: 19.5, duration: 4.2, lang: "en", text: "Oh okay, the app was off then. Can you ask him to call before he rings the bell?" },
       { speaker: "agent",  ts: 25.0, duration: 4.5, lang: "en", text: "Done. I have pinged the rider with your number, he will call first. Anything else?" },
       { speaker: "caller", ts: 31.0, duration: 1.5, lang: "en", text: "No that's it, thanks." },
-      { speaker: "agent",  ts: 34.0, duration: 2.8, lang: "en", text: "Thanks for choosing Cheezious." },
+      { speaker: "agent",  ts: 34.0, duration: 2.8, lang: "en", text: "Thanks for choosing Domino's." },
     ],
     intents: [
       { ts: 5.5,  intent: "delivery_status", confidence: 0.96 },
@@ -398,7 +378,7 @@ export const liveCalls: LiveCall[] = [
     startedSecondsAgo: 6,
     loopLength: 44,
     turns: [
-      { speaker: "agent",  ts: 0.5,  duration: 2.0, lang: "ur", text: "Hello, Cheezious. Bolen." },
+      { speaker: "agent",  ts: 0.5,  duration: 2.0, lang: "ur", text: "Hello, Domino's. Bolen." },
       { speaker: "caller", ts: 3.5,  duration: 4.8, lang: "ur", text: "Bhai, kal raat ki buffalo wings bohat hi zyada teekhi thi. Khaayi nahi gayi." },
       { speaker: "agent",  ts: 9.5,  duration: 3.5, lang: "ur", text: "Oh sorry yaar. Order number bata sakte ho?" },
       { speaker: "caller", ts: 14.0, duration: 1.5, lang: "ur", text: "CH-7689." },

@@ -29,7 +29,7 @@ type TenantRow = {
 };
 
 const TENANTS: TenantRow[] = [
-  { id: "t1", name: "Cheezious",            industry: "Restaurants", plan: "pro",        status: "active",    ownerName: "Muhammad Talha",  ownerEmail: "talha@cheezious.pk",   mrrUSD: 199,  callsThisMonth: 1842,   createdAt: "2026-04-10T08:00:00Z" },
+  { id: "t1", name: "Domino's",            industry: "Restaurants", plan: "pro",        status: "active",    ownerName: "Muhammad Talha",  ownerEmail: "talha@dominos.com.pk",   mrrUSD: 199,  callsThisMonth: 1842,   createdAt: "2026-04-10T08:00:00Z" },
   { id: "t2", name: "Lahore Smile Clinic",  industry: "Healthcare",  plan: "pro",        status: "active",    ownerName: "Dr. Sara Iqbal",  ownerEmail: "sara@lahoresmile.pk",  mrrUSD: 199,  callsThisMonth: 612,    createdAt: "2026-04-20T11:00:00Z" },
   { id: "t3", name: "Bykea Operations",     industry: "Logistics",   plan: "enterprise", status: "active",    ownerName: "Ahmed Khan",      ownerEmail: "ahmed@bykea.com",      mrrUSD: 899,  callsThisMonth: 8412,   createdAt: "2026-04-05T09:30:00Z" },
   { id: "t4", name: "JS Bank Customer Care", industry: "Banking",    plan: "enterprise", status: "active",    ownerName: "Bilal Khalid",    ownerEmail: "bilal.k@jsbl.com",     mrrUSD: 1299, callsThisMonth: 14_812, createdAt: "2026-03-15T10:00:00Z" },

@@ -156,7 +156,7 @@ export default function ContactPage() {
                 <input
                   value={business}
                   onChange={(e) => setBusiness(e.target.value)}
-                  placeholder="Cheezious"
+                  placeholder="Domino's"
                   className="w-full h-11 px-3.5 rounded-xl border border-neutral-300 bg-white text-[14px] outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200"
                 />
               </Field>

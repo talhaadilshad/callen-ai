@@ -301,7 +301,7 @@ function StepRestaurant({
             id="restaurant-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Cheezious G-11"
+            placeholder="e.g. Domino's G-11"
             className="h-10 rounded-xl"
             autoFocus
           />

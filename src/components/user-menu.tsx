@@ -146,6 +146,10 @@ export function UserMenu() {
           gradient={currentTenant.avatarGradient}
           onSwitch={() => {
             // cycle to next tenant for a one-click demo
+            if (tenants.length < 2) {
+              toast("This is your only workspace.");
+              return;
+            }
             const i = tenants.findIndex((t) => t.id === currentTenant.id);
             const next = tenants[(i + 1) % tenants.length];
             setTenant(next);

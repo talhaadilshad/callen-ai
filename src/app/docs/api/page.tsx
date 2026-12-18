@@ -66,7 +66,7 @@ const CURL_EXAMPLE = `curl https://api.callen.ai/v1/calls \\
     "agent_id": "agent_2k7f3a",
     "to": "+923214567890",
     "metadata": {
-      "tenant": "cheezious",
+      "tenant": "dominos",
       "channel": "outbound"
     }
   }'`;

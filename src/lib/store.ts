@@ -28,6 +28,17 @@ export const useAppStore = create<AppStore>()(
       // Critical: avoid SSR/CSR mismatch by skipping hydration on the server.
       // Components must call useHasHydrated() before reading persisted state.
       skipHydration: true,
+      // Always take the workspace from the current seed list, so a renamed or
+      // removed workspace saved in an older visit never shows up again.
+      merge: (persisted, current) => {
+        const saved = persisted as Partial<AppStore> | undefined;
+        return {
+          ...current,
+          ...saved,
+          currentTenant:
+            tenants.find((t) => t.id === saved?.currentTenant?.id) ?? tenants[0],
+        };
+      },
     }
   )
 );

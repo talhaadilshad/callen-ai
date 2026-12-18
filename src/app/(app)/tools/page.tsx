@@ -663,7 +663,7 @@ function AddToolDialog({
                   <Label htmlFor="tool-endpoint" className="text-xs">Endpoint URL</Label>
                   <Input
                     id="tool-endpoint"
-                    placeholder="https://api.cheezious.pk/orders"
+                    placeholder="https://api.dominos.com.pk/orders"
                     value={endpoint}
                     onChange={(e) => setEndpoint(e.target.value)}
                     className="font-mono text-[12px]"

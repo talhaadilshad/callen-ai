@@ -15,7 +15,7 @@ type Turn = {
 };
 
 const SCRIPT: Turn[] = [
-  { speaker: "agent",  text: "Assalam alaikum, Cheezious mein aap ka khair maqdam. Main aap ka order le leta hoon, bataiye kya pasand karain gay?", lang: "ur" },
+  { speaker: "agent",  text: "Assalam alaikum, Domino's mein aap ka khair maqdam. Main aap ka order le leta hoon, bataiye kya pasand karain gay?", lang: "ur" },
   { speaker: "caller", text: "Walaikum salam. Ek peri peri pizza medium aur cheesy fries.", lang: "ur" },
   { speaker: "agent",  text: "Bohat acha. Peri peri pizza medium aur cheesy fries, note kar liya. Drink ke sath deal len gay? Pepsi 1.5 litre sirf 150 rupay mein.", lang: "ur" },
   { speaker: "caller", text: "Yes please add the Pepsi. Delivery to DHA Phase 6, House 42 Street 9.", lang: "en" },

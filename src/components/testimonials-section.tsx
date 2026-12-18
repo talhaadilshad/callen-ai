@@ -20,7 +20,7 @@ const testimonials: Testimonial[] = [
   {
     text: "We stopped missing calls after hours. Callen handles 60% of inbound orders end to end and routes the rest to my team with full context.",
     name: "Bilal Ahmed",
-    role: "Operations Manager, Cheezious",
+    role: "Operations Manager, Domino's",
     image: avatar("Bilal Ahmed"),
   },
   {
