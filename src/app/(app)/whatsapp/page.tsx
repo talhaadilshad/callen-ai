@@ -43,7 +43,7 @@ const SEED_TEMPLATES: WaTemplate[] = [
     category: "Utility",
     status: "approved",
     body:
-      "Assalam alaikum {{1}}! Aap ka order {{2}} confirm ho gaya hai. Total Rs. {{3}}. Tax ETA {{4}} minutes. Shukria, Cheezious team.",
+      "Assalam alaikum {{1}}! Aap ka order {{2}} confirm ho gaya hai. Total Rs. {{3}}. Tax ETA {{4}} minutes. Shukria, Domino's team.",
   },
   {
     id: "tpl_rider_otw",
@@ -61,7 +61,7 @@ const SEED_TEMPLATES: WaTemplate[] = [
     category: "Marketing",
     status: "approved",
     body:
-      "Hi {{1}}, thanks for ordering from Cheezious. Could you spare 10 seconds for a quick review? {{2}}",
+      "Hi {{1}}, thanks for ordering from Domino's. Could you spare 10 seconds for a quick review? {{2}}",
   },
   {
     id: "tpl_promo_friday",
@@ -78,7 +78,7 @@ const SEED_TEMPLATES: WaTemplate[] = [
     language: "en",
     category: "Authentication",
     status: "approved",
-    body: "Your Cheezious verification code is {{1}}. It expires in 5 minutes.",
+    body: "Your Domino's verification code is {{1}}. It expires in 5 minutes.",
   },
 ];
 
@@ -155,7 +155,7 @@ export default function WhatsAppPage() {
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold tracking-tight">
-            Cheezious (verified business)
+            Domino&apos;s (verified business)
           </p>
           <div className="flex items-center gap-2 mt-1 text-[12px] text-neutral-600">
             <ShieldCheck className="size-3.5 text-emerald-600" />

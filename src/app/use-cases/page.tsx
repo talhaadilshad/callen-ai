@@ -30,7 +30,7 @@ const VERTICALS = [
     icon: UtensilsCrossed,
     title: "Restaurants & delivery",
     blurb:
-      "Take orders, suggest deals, capture address, dispatch riders. Cheezious, Domino's, Pizza Hut Pakistan, Howdy, OPTP.",
+      "Take orders, suggest deals, capture address, dispatch riders. Domino's, Pizza Hut Pakistan, Howdy, OPTP.",
     bullets: [
       "Average 2 minute call from greeting to confirmed order",
       "POS push for Foodpanda, Shopify, and direct webhooks",

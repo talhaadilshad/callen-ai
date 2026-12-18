@@ -480,7 +480,7 @@ function AddCustomIntegrationDialog({
             <Label htmlFor="int-endpoint" className="text-xs">MCP server URL</Label>
             <Input
               id="int-endpoint"
-              placeholder="https://mcp.cheezious.pk"
+              placeholder="https://mcp.dominos.com.pk"
               value={endpoint}
               onChange={(e) => setEndpoint(e.target.value)}
               className="font-mono text-[12px]"

@@ -1,5 +1,5 @@
 // Users — functional team management. Add / change role / remove.
-// Seeded with realistic Pakistani team for Cheezious tenant.
+// Seeded with realistic Pakistani team for Domino's tenant.
 
 "use client";
 
@@ -37,11 +37,11 @@ type TeamUser = {
 };
 
 const SEED_TEAM: TeamUser[] = [
-  { id: "u1", name: "Muhammad Talha Dilshad", email: "talha@cheezious.pk",      role: "admin",   lastActive: "2026-05-24T10:30:00Z", avatarColor: "#0a0a0a" },
-  { id: "u2", name: "Ayesha Khan",            email: "ayesha@cheezious.pk",     role: "manager", lastActive: "2026-05-24T09:14:00Z", avatarColor: "#2d2d2d" },
-  { id: "u3", name: "Hassan Raza",            email: "hassan@cheezious.pk",     role: "manager", lastActive: "2026-05-23T20:42:00Z", avatarColor: "#404040" },
-  { id: "u4", name: "Sara Iqbal",             email: "sara@cheezious.pk",       role: "viewer",  lastActive: "2026-05-22T15:08:00Z", avatarColor: "#525252" },
-  { id: "u5", name: "Bilal Ahmed",            email: "bilal@cheezious.pk",      role: "viewer",  lastActive: "2026-05-21T11:20:00Z", avatarColor: "#737373" },
+  { id: "u1", name: "Muhammad Talha Dilshad", email: "talha@dominos.com.pk",      role: "admin",   lastActive: "2026-05-24T10:30:00Z", avatarColor: "#0a0a0a" },
+  { id: "u2", name: "Ayesha Khan",            email: "ayesha@dominos.com.pk",     role: "manager", lastActive: "2026-05-24T09:14:00Z", avatarColor: "#2d2d2d" },
+  { id: "u3", name: "Hassan Raza",            email: "hassan@dominos.com.pk",     role: "manager", lastActive: "2026-05-23T20:42:00Z", avatarColor: "#404040" },
+  { id: "u4", name: "Sara Iqbal",             email: "sara@dominos.com.pk",       role: "viewer",  lastActive: "2026-05-22T15:08:00Z", avatarColor: "#525252" },
+  { id: "u5", name: "Bilal Ahmed",            email: "bilal@dominos.com.pk",      role: "viewer",  lastActive: "2026-05-21T11:20:00Z", avatarColor: "#737373" },
 ];
 
 const ROLE_LABELS: Record<Role, string> = {
@@ -351,7 +351,7 @@ function AddUserDialog({
             <Input
               id="u-email"
               type="email"
-              placeholder="hassan@cheezious.pk"
+              placeholder="hassan@dominos.com.pk"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />

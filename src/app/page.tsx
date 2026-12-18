@@ -33,7 +33,7 @@ import { TestimonialsSection } from "@/components/testimonials-section";
 import { urduFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 
-const RESTAURANTS = ["Cheezious", "Domino's", "KFC", "Pizza Hut", "Howdy", "OPTP"];
+const RESTAURANTS = ["Domino's", "KFC", "Pizza Hut", "Howdy", "OPTP"];
 
 const QUESTIONS_A = ["Kab tak khule hain?", "G-11 mein delivery?", "Delivery charges?", "Minimum order?"];
 const QUESTIONS_B = ["Card se payment?", "Nearest branch?", "Aaj ki deal?", "Table for six?"];

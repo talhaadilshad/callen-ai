@@ -25,8 +25,8 @@ export const granularityOptions: GranularityOption[] = [
 
 export const agentOptions: AgentOption[] = [
   { value: "all", label: "All agents" },
-  { value: "a1",  label: "Cheezious Order Agent" },
-  { value: "a2",  label: "Lahore Smile Clinic Receptionist" },
+  { value: "a1",  label: "Domino's Order Agent" },
+  { value: "a2",  label: "Domino's Support Agent" },
 ];
 
 // Only show granularities that make sense for the chosen range
@@ -46,8 +46,8 @@ export function defaultGranularity(range: Range): Granularity {
 // Agent activity multiplier (mock: scales values to show the filter is real)
 const agentMultiplier: Record<AgentId, number> = {
   all: 1.0,
-  a1:  0.72,   // Cheezious takes ~72% of calls
-  a2:  0.28,   // Lahore Smile takes ~28%
+  a1:  0.72,   // Domino's takes ~72% of calls
+  a2:  0.28,   // Support line takes ~28%
 };
 
 // Range -> number of days

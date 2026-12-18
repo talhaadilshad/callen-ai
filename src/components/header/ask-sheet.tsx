@@ -42,7 +42,7 @@ const KB: QA[] = [
   {
     keywords: ["create", "new", "agent", "build", "start agent", "make agent", "add agent"],
     answer:
-      "Open Agents from the sidebar and click Create agent. You can clone any of the 15 templates (Cheezious Order Agent, Customer Support Pro, Hotel Reservation, and more) or start blank. Each template ships with a workflow, voice, and starter prompts you can tune. Test it in the Preview tab before publishing.",
+      "Open Agents from the sidebar and click Create agent. You can clone any of the 15 templates (Domino's Order Agent, Customer Support Pro, Hotel Reservation, and more) or start blank. Each template ships with a workflow, voice, and starter prompts you can tune. Test it in the Preview tab before publishing.",
     links: [{ label: "Open Agents", href: "/agent" }],
     followups: [
       "How do I change the agent's voice?",

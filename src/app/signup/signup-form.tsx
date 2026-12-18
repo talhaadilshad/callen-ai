@@ -161,7 +161,7 @@ export function SignupForm() {
                   <Label htmlFor="business" className="text-sm font-medium">Business name</Label>
                   <Input
                     id="business"
-                    placeholder="Cheezious"
+                    placeholder="Domino's"
                     value={business}
                     onChange={(e) => { setBusiness(e.target.value); clearError(); }}
                     required

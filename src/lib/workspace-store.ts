@@ -88,13 +88,13 @@ export type ConnectedIntegration = {
 };
 
 // =============================================================
-// Seed data — Cheezious context, respectful agent voice
+// Seed data — Domino's context, respectful agent voice
 // =============================================================
 
 const SEED_KB_DOCS: KbDoc[] = [
   {
     id: "kb_menu_2026",
-    name: "Cheezious_Menu_2026.pdf",
+    name: "Dominos_Menu_2026.pdf",
     type: "file",
     fileType: "pdf",
     sizeBytes: 487_000,
@@ -131,9 +131,9 @@ const SEED_KB_DOCS: KbDoc[] = [
   },
   {
     id: "kb_locations",
-    name: "https://cheezious.com/locations",
+    name: "https://dominos.com.pk/locations",
     type: "url",
-    source: "https://cheezious.com/locations",
+    source: "https://dominos.com.pk/locations",
     sizeBytes: 38_000,
     chunks: 18,
     status: "indexed",
@@ -158,7 +158,7 @@ const SEED_KB_DOCS: KbDoc[] = [
     name: "Allergen_Information.txt",
     type: "text",
     preview:
-      "Cheezious products may contain wheat, dairy, eggs, soy, mustard, and traces of nuts. The following items are vegetarian-friendly...",
+      "Domino's products may contain wheat, dairy, eggs, soy, mustard, and traces of nuts. The following items are vegetarian-friendly...",
     sizeBytes: 8_400,
     chunks: 5,
     status: "indexed",
@@ -176,7 +176,7 @@ const SEED_TOOLS: ToolItem[] = [
     description:
       "Creates a new order in the POS system and returns an order ID with delivery ETA.",
     method: "POST",
-    endpoint: "https://api.cheezious.pk/orders",
+    endpoint: "https://api.dominos.com.pk/orders",
     parameters: [
       { name: "items",   type: "string",  required: true,  description: "Comma separated menu SKUs" },
       { name: "address", type: "string",  required: true,  description: "Full delivery address" },
@@ -196,7 +196,7 @@ const SEED_TOOLS: ToolItem[] = [
     description:
       "Looks up an existing order and returns rider position plus estimated minutes.",
     method: "GET",
-    endpoint: "https://api.cheezious.pk/orders/{orderId}",
+    endpoint: "https://api.dominos.com.pk/orders/{orderId}",
     parameters: [
       { name: "orderId", type: "string", required: true, description: "Order number, prefixed CZ-" },
     ],
@@ -228,7 +228,7 @@ const SEED_TOOLS: ToolItem[] = [
     kind: "webhook",
     description: "Search the live menu for an item by name or SKU. Returns price, availability, and combo deals.",
     method: "GET",
-    endpoint: "https://api.cheezious.pk/menu/search",
+    endpoint: "https://api.dominos.com.pk/menu/search",
     parameters: [
       { name: "query", type: "string", required: true, description: "Free-text item name or SKU" },
     ],

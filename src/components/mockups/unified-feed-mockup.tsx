@@ -86,7 +86,7 @@ export function UnifiedFeedMockup() {
           <div className="px-4 py-3 border-b border-neutral-100 flex items-center justify-between">
             <div>
               <p className="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold">Inbox · all channels</p>
-              <p className="text-sm font-bold tracking-tight">Cheezious</p>
+              <p className="text-sm font-bold tracking-tight">Domino&apos;s</p>
             </div>
             <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-neutral-950 text-white text-[10px] font-semibold">
               <motion.span

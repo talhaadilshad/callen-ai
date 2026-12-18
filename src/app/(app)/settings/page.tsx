@@ -96,7 +96,7 @@ export default function SettingsPage() {
 // =============================================================
 
 function WorkspaceTab() {
-  const [name, setName] = useState("Cheezious");
+  const [name, setName] = useState("Domino's");
   const [region, setRegion] = useState("ap-south-1");
 
   return (
@@ -413,8 +413,8 @@ type WebhookEndpoint = {
 };
 
 const SEED_HOOKS: WebhookEndpoint[] = [
-  { id: "wh1", url: "https://api.cheezious.pk/hooks/calls",   events: ["call.completed", "call.escalated"], status: "active", lastDelivery: "3m ago" },
-  { id: "wh2", url: "https://hooks.zapier.com/cheezious/orders", events: ["tool.invoked"],                  status: "active", lastDelivery: "12m ago" },
+  { id: "wh1", url: "https://api.dominos.com.pk/hooks/calls",   events: ["call.completed", "call.escalated"], status: "active", lastDelivery: "3m ago" },
+  { id: "wh2", url: "https://hooks.zapier.com/dominos/orders", events: ["tool.invoked"],                  status: "active", lastDelivery: "12m ago" },
 ];
 
 function WebhooksTab() {

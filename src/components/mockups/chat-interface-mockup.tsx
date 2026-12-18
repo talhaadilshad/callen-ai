@@ -65,7 +65,7 @@ export function ChatInterfaceMockup() {
               style={{ background: "conic-gradient(from 180deg, #0a0a0a, #404040, #a3a3a3, #404040, #0a0a0a)" }}
             />
             <div className="max-w-[85%] bg-neutral-100 rounded-2xl rounded-bl-md px-3 py-2 text-[12.5px] text-neutral-800 leading-snug">
-              Hello, Cheezious. Order karna hai?
+              Hello, Domino&apos;s. Order karna hai?
             </div>
           </motion.div>
 
